@@ -1,0 +1,140 @@
+/* --- Reset & Base Styles --- */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #ffffff;
+            color: #111827;
+            -webkit-font-smoothing: antialiased;
+            padding: 60px 20px;
+        }
+
+        /* --- Component Container --- */
+        .faq-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* --- Header Section --- */
+        .faq-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 60px;
+        }
+
+        .faq-title {
+            font-size: 48px;
+            font-weight: 600; /* Matches the bold/clean look */
+            letter-spacing: -0.02em;
+            color: #000000;
+        }
+
+        .faq-cta-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 24px;
+            background-color: #ffffff;
+            border: 1px solid #e5e7eb;
+            border-radius: 6px;
+            font-size: 15px;
+            font-weight: 500;
+            color: #111827;
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+
+        .faq-cta-button:hover {
+            background-color: #f9fafb;
+            border-color: #d1d5db;
+        }
+
+        .faq-cta-icon {
+            font-size: 14px;
+        }
+
+        /* --- Grid Layout for FAQs --- */
+        .faq-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr; /* Two equal columns */
+            gap: 0 60px; /* 0 vertical gap (handled by padding), 60px horizontal gap */
+            align-items: start; /* Align items to top */
+        }
+
+        /* --- Individual FAQ Item --- */
+        .faq-item {
+            border-bottom: 1px solid #E5E7EB;
+        }
+
+        /* Button Style (Question) */
+        .faq-question-btn {
+            width: 100%;
+            background: none;
+            border: none;
+            padding: 32px 0; /* Generous vertical padding */
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            text-align: left;
+            font-family: 'Inter', sans-serif;
+            font-size: 18px;
+            font-weight: 600;
+            color: #000000;
+            transition: color 0.2s ease;
+        }
+
+        .faq-question-btn:hover {
+            color: #374151;
+        }
+
+        .faq-icon-wrapper {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 24px;
+            height: 24px;
+            flex-shrink: 0;
+            transition: transform 0.3s ease;
+        }
+
+        .faq-item.active .faq-icon-wrapper {
+            transform: rotate(45deg); /* Rotate + to become x */
+        }
+
+        /* Answer Panel */
+        .faq-answer-panel {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+        }
+
+        .faq-answer-content {
+            padding-bottom: 32px;
+            color: #4B5563;
+            font-size: 16px;
+            line-height: 1.6;
+        }
+
+        /* --- Responsive Adjustments --- */
+        @media (max-width: 900px) {
+            .faq-grid {
+                grid-template-columns: 1fr; /* Stack into 1 column */
+                gap: 0;
+            }
+            
+            .faq-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 24px;
+            }
+
+            .faq-title {
+                font-size: 36px;
+            }
+        }
